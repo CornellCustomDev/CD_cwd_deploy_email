@@ -1,0 +1,5 @@
+cwd_deploy_email.settings:
+  title: CWD Deploy Email Settings
+  parent: system.admin_config_system
+  route_name: cwd_deploy_email.settings
+  weight: 10

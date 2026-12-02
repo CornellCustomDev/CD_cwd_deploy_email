@@ -1,0 +1,7 @@
+cwd_deploy_email.settings:
+  path: '/admin/config/system/settings'
+  defaults:
+    _title: 'CWD Deploy Email Settings'
+    _form: 'Drupal\cwd_deploy_email\Form\SettingsForm'
+  requirements:
+    _permission: 'administer site configuration'

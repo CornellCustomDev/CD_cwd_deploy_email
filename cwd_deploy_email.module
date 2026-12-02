@@ -1,0 +1,9 @@
+<?php
+function cwd_deploy_email_mail($key, &$message, $params) {
+  switch ($key) {
+    case 'deploy':
+      $message['subject'] = $params['subject'];
+      $message['body'][] = $params['message'];
+      break;
+  }
+}
