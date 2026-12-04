@@ -3,7 +3,6 @@
 namespace Drupal\cwd_deploy_email\Drush\Commands;
 
 use Drupal\Core\Utility\Token;
-use Drupal\taxonomy\Entity\Term;
 use Drush\Attributes as CLI;
 use Drush\Commands\AutowireTrait;
 use Drush\Commands\DrushCommands;
@@ -29,16 +28,15 @@ final class CwdEmailDeployCommands extends DrushCommands {
    */
   #[CLI\Command(name: 'cwd_deploy_email:send', aliases: ['cwd-deploy-email'])]
   #[CLI\Argument(name: 'email', description: 'Email of person who triggered deploy')]
-  #[CLI\Argument(name: 'deploy_message', description: 'Deploy message')]
   #[CLI\Usage(name: 'cwd_deploy_email:send', description: 'Sends deploy email')]
-  public function send($email, $deploy_message) {
+  public function send($email) {
     // log sending email
     \Drupal::logger('cwd_deploy_email')->notice('Sending deploy email');
     $env = getenv('PANTHEON_ENVIRONMENT') ?? "missing env";
     $date = date('Y-m-d H:i:s');
     $site_name = \Drupal::config('system.site')->get('name');
     $subject = "Deploy to $env on $date for $site_name";
-    $message = "Deploy message: $deploy_message\n\n";
+    $message = "Deploy message: a production deploy has occurred.\n\n";
     $message .= "Environment: $env\n";
     $message .= "Triggered by: $email\n";
     $message .= "Date: $date\n";
@@ -48,7 +46,7 @@ final class CwdEmailDeployCommands extends DrushCommands {
 
 
   /**
-   * Function to send email to wfj24@cornell.edu on deploy to pantheon env.
+   * Function to send email to $email on deploy to pantheon env.
    */
   #[CLI\Command(name: 'cwd_deploy_email:send_autopilot', aliases: ['cwd-autopilot'])]
   #[CLI\Argument(name: 'email', description: 'Email of person who triggered sync')]
